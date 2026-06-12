@@ -42,7 +42,7 @@ export function createTourPlayer(
     controls.update();
 
     if (progress >= 1) {
-      index = (index + 1) % Math.max(nodes.length - 1, 1);
+      index = (index + 1) % nodes.length;
       startedAt = now;
       startPosition.copy(camera.position);
       startTarget.copy(controls.target);

@@ -46,7 +46,7 @@ const orderedArtifacts = computed(() => {
 });
 
 function toggle(id: string, checked: boolean) {
-  const next = checked ? [id, ...props.modelValue] : props.modelValue.filter((artifactId) => artifactId !== id);
+  const next = checked ? [...props.modelValue, id] : props.modelValue.filter((artifactId) => artifactId !== id);
   emit('update:modelValue', Array.from(new Set(next)));
 }
 

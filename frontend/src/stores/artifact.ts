@@ -147,10 +147,19 @@ export const useArtifactStore = defineStore('artifact', {
       const storedModel = modelFile ? await saveBlobFile(modelFile) : undefined;
       const imageUrls = await Promise.all(storedImages.map((file) => createBlobUrl(file.id)));
       const modelUrl = storedModel ? await createBlobUrl(storedModel.id) : current.modelUrl;
+      const replacingImages = imageFiles.length > 0;
+      const hasNewModel = Boolean(storedModel);
+
+      if (replacingImages) {
+        await Promise.all(current.imageFileIds.map((fileId) => deleteBlobFile(fileId)));
+      }
+      if (hasNewModel && current.modelFileId) {
+        await deleteBlobFile(current.modelFileId);
+      }
 
       await this.updateArtifact(artifactId, {
-        images: imageUrls.filter((url): url is string => Boolean(url)),
-        imageFileIds: storedImages.length > 0 ? storedImages.map((file) => file.id) : current.imageFileIds,
+        images: replacingImages ? imageUrls.filter((url): url is string => Boolean(url)) : [],
+        imageFileIds: replacingImages ? storedImages.map((file) => file.id) : [],
         modelFileId: storedModel?.id ?? current.modelFileId,
         modelUrl
       });

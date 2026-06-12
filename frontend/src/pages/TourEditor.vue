@@ -105,7 +105,8 @@ async function updateNode(patch: Omit<TourNode, 'id'>) {
 async function removeNode(nodeId: string) {
   if (!tour.value) return;
   await tourStore.removeNode(tour.value.id, nodeId);
-  selectedNodeId.value = tour.value.nodes.find((node) => node.id === nodeId)?.id ?? '';
+  const updated = tourStore.getById(tour.value.id);
+  selectedNodeId.value = updated?.nodes[0]?.id ?? '';
   message.success('节点已删除');
 }
 </script>
